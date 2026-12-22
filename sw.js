@@ -1,7 +1,7 @@
 // Offline cache for Master IELTS. Only touches caches named master-ielts-*,
 // since other apps on the same github.io origin share this cache storage.
 const CACHE = 'master-ielts-v1';  // bump when an icon or a recording changes: those are served cache-first
-const CORE = ['./', './index.html', './listening.js', './reading.js', './writing.js', './speaking.js', './cards.js', './guide.js', './audio.js', './core.js', './figures.js', './claude.js', './runs.js', './views.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const CORE = ['./', './index.html', './listening.js', './reading.js', './writing.js', './speaking.js', './cards.js', './guide.js', './audio.js', './core.js', './figures.js', './claude.js', './runs.js', './views.js', './version.js', './update.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

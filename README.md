@@ -6,6 +6,8 @@ IELTS Academic practice for phone and laptop, built to feel like the computer-de
 
 **On a phone:** open the link, then Share → Add to Home Screen (iPhone) or ⋮ → Install app / Add to Home screen (Android). After the first visit it opens offline. A recording is saved the first time you play it. Progress is saved on the device and doesn't sync.
 
+**On a laptop without the website:** [download the app](https://github.com/quinscake/master-ielts/archive/refs/heads/main.zip), unzip it and open `index.html` in Chrome or Edge. The arrow button at the top checks GitHub and turns yellow when there's a new version. Press it to update: the first time, choose the app's folder and allow the browser to save changes. Only changed files are downloaded, and your progress stays. Other browsers get a download link instead.
+
 ## What's inside
 
 - **Listening:** two timed tests, 80 questions, recorded audio played once, then a script with the evidence for each answer.
@@ -34,6 +36,7 @@ This repo is public. Keep test dates, scores, schools and essays out of it.
 - `claude.js`: marking rules and requests
 - `listening.js`, `reading.js`, `writing.js`, `speaking.js`, `cards.js`, `guide.js`: the content
 - `audio.js`, `audio/`: line timings and recordings
+- `update.js`, `version.js`: the Update button. GitHub stamps `version.js` with the commit when it makes the zip (`.gitattributes`), so there's no version number to bump
 - `manifest.webmanifest`, `icons/`: home-screen install
 - `sw.js`: offline cache. Bump `CACHE` when a recording or an icon changes.
 

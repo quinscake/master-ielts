@@ -102,6 +102,7 @@ claude-header{display:flex;align-items:center;gap:4px;padding:6px max(12px,env(s
 .row .g small{font-size:14px;color:var(--soft)}
 .row .e{flex:none;font:700 17px var(--disp);text-align:right}
 button.row:hover b{text-decoration:underline;text-underline-offset:4px}
+#bUp span{display:none}#bUp.new{width:auto;display:flex;align-items:center;gap:7px;padding:0 14px 0 10px;background:var(--hl);color:var(--onhl);font:600 16px/1 var(--disp)}#bUp.new span{display:inline}
 .pill{display:inline-block;font:600 13px/22px var(--disp);padding:0 9px;border-radius:7px;background:var(--surf);white-space:nowrap}
 .box .pill{background:var(--card)}
 .pill.ok{background:var(--okb);color:var(--ok)}.pill.no{background:var(--nob);color:var(--no)}.pill.y{background:var(--hl);color:var(--onhl)}
@@ -294,6 +295,7 @@ dialog::backdrop{background:rgba(10,11,16,.55)}
 <claude-header>
  <button class="brand" type="button" data-v="home"><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M0 3h4v10H0z" fill="#f29bb0"/><path d="M4 3h3v10H4z" fill="#a9acb8"/><path d="M7 3h13v10H7z" fill="var(--R)"/><path d="M20 3l10 5-10 5z" fill="#e9c48f"/><path d="M26.4 6.2 30 8l-3.600 1.800z" fill="var(--R)"/></svg><span>Master IELTS</span></button>
  <span class="sp"></span>
+ <button class="ic" id="bUp" type="button" aria-label="Check for updates" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><span>Update</span></button>
  <button class="ic" id="bMode" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg></button>
  <button class="ic" id="bSet" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.500"/><circle cx="10" cy="17" r="2.500"/></svg></button>
 </claude-header>
@@ -325,5 +327,7 @@ dialog::backdrop{background:rgba(10,11,16,.55)}
 <script src="claude.js"></script>
 <script src="runs.js"></script>
 <script src="views.js"></script>
+<script src="version.js"></script>
+<script src="update.js"></script>
 </body>
 </html>
