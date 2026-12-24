@@ -19,7 +19,7 @@ IELTS Academic practice for phone and laptop, built to feel like the computer-de
 
 ## Marking Writing and Speaking
 
-Reading and Listening are marked in the app. Writing and Speaking are not: press **Copy for marking**, paste into Claude, and save the band it gives you so the pencils and Progress stay up to date. Those bands are estimates. A trained examiner could differ by half a band or more.
+Reading and Listening are marked in the app. Writing and Speaking are not: press **Copy for marking**, paste into Claude, and save the band it gives you so the pencils and Progress stay up to date. Those bands are estimates, so the app shows them as a range, and an examiner could still land outside it.
 
 ## Hosting
 

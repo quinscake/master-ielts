@@ -25,22 +25,21 @@ Lexical resource
 9: total flexibility and precision in all contexts, accurate idiom. 8: wide resource readily and flexibly used, skilful less common and idiomatic items despite occasional inaccuracy, effective paraphrase. 7: flexible across topics, some less common and idiomatic items and awareness of style and collocation with inappropriacies, effective paraphrase. 6: sufficient to discuss topics at length, inappropriate use occurs but meaning clear. 5: manages topics with limited flexibility.
 Grammatical range and accuracy
 9: precise and accurate apart from mistakes characteristic of native speech. 8: wide range flexibly used, majority of sentences error-free, occasional non-systematic errors. 7: range of structures used flexibly, error-free sentences frequent, some errors persist. 6: mix of short and complex forms, limited flexibility, errors frequent in complex structures but rarely impede. 5: basic forms fairly well controlled, complex ones usually contain errors.`;
-const HOW=`Mark as a strict, experienced IELTS examiner would. Do not be kind. For each criterion give a whole number from 1 to 9: the highest band whose positive features are ALL shown. When torn between two bands, give the lower. Fluent English alone does not earn 8 or 9: look for the features. Quote only words that are really in the answer, exactly as written, and never invent an error. Philippine English forms that are non-standard internationally (for example "result to", "based from", "cope up with", "majority of" without an article, "researches") count as errors. British and American spelling are both fine if used consistently. Write to the test taker as "you", in plain US English, in short sentences.`;
+const HOW=`Mark as an experienced IELTS examiner would. For each criterion give a whole number from 1 to 9: the highest band whose positive features are ALL shown. Use the whole scale. Give 8 or 9 when the features are there and 5 or lower when they are not, and do not settle on 6 or 7 to be safe. Look first at whether every part of the question gets a developed answer: clean English must not hide a thin answer, and a few slips must not sink a developed one. Quote only words that are really in the answer, exactly as written, and never invent an error. Philippine English forms that are non-standard internationally (for example "result to", "based from", "cope up with", "majority of" without an article, "researches") count as errors. British and American spelling are both fine if used consistently. Write to the test taker as "you", in plain US English, in short sentences.`;
 
-const need=(o,ks)=>ks.every(k=>o&&o[k]!==undefined);
 const cl=(n,a,b)=>Math.max(a,Math.min(b,Math.round(Number(n)||a)));
 function cleanMark(o,ks){
   if(!o||!Array.isArray(o.criteria))throw {code:'invalid_json'};
   const c=ks.map(k=>{const x=o.criteria.find(y=>y&&y.k===k);if(!x)throw {code:'invalid_json'};return {k,band:cl(x.band,1,9),why:String(x.why||''),next:String(x.next||'')}});
-  return {c,fixes:(Array.isArray(o.fixes)?o.fixes:[]).filter(f=>f&&f.quote&&f.better).slice(0,14).map(f=>({quote:String(f.quote),better:String(f.better),why:String(f.why||''),type:String(f.type||'')})),first:String(o.first||''),good:(Array.isArray(o.good)?o.good:[]).slice(0,3).map(String),rewrite:String(o.rewrite||''),facts:(Array.isArray(o.facts)?o.facts:[]).slice(0,6).map(String)};
+  return {c,fixes:(Array.isArray(o.fixes)?o.fixes:[]).filter(f=>f&&f.quote&&f.better).slice(0,5).map(f=>({quote:String(f.quote),better:String(f.better),why:String(f.why||''),type:String(f.type||'')})),first:String(o.first||''),good:(Array.isArray(o.good)?o.good:[]).slice(0,3).map(String),rewrite:String(o.rewrite||''),facts:(Array.isArray(o.facts)?o.facts:[]).slice(0,6).map(String)};
 }
 const SHAPE=ks=>`Reply with only one JSON object:
-{"criteria":[${ks.map(k=>`{"k":"${k}","band":7,"why":"one or two sentences on what earned this band, with a short quote","next":"the one feature that blocked the next band up"}`).join(',')}],
+{"criteria":[${ks.map(k=>`{"k":"${k}","band":<whole number 1 to 9>,"why":"one or two sentences on what earned this band, with a short quote","next":"the one feature that blocked the next band up"}`).join(',')}],
 "first":"the single change that would raise the score most, in one or two sentences",
 "good":["up to 3 specific things done well"],
 "fixes":[{"quote":"exact words from the answer, at most 15 words","better":"corrected or stronger version","why":"short reason","type":"grammar|word|spelling|punctuation|linking|tone|logic"}],
 "rewrite":"RW"}
-Give up to 12 fixes, the most damaging first. If there are fewer real problems, give fewer.`;
+Give up to 5 fixes, the most damaging first. Real problems only, not matters of taste. If there are fewer, give fewer.`;
 function askWriting(task,which,text){
   const n=words(text),t1=which==='t1';
   return HOW+'\n\n'+RUB_W+'\n\n---\nThis is IELTS Academic Writing '+(t1?'Task 1 (minimum 150 words, about 20 minutes)':'Task 2 (minimum 250 words, about 40 minutes)')+'.\n\nQUESTION\n'+(t1?task.prompt+' '+window.T1TAIL+'\n\nWHAT THE FIGURE SHOWS (exact data; readings within about 5% are fine)\n'+figText(task.fig):task.q+' '+task.ask)
@@ -62,7 +61,7 @@ async function markSpeaking(turns,signal){
 const PLAIN=(n,part)=>`Reply in this order, in plain text:
 1. The band for each of the ${n} criteria, with one or two sentences on why and what blocked the next band up.
 2. The single change that would raise the score most.
-3. Up to 12 fixes, the most damaging first: the exact words, a better version and a short reason.
+3. Up to 5 fixes, the most damaging first: the exact words, a better version and a short reason.
 4. ${part}, rewritten to band 8 or 9 with the same ideas.
 5. A last line with the average of the ${n} bands, rounded to the nearest half band, as "Band: 6.5".`;
 // One new practice set in the style of the test, checked before it is shown.

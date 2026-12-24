@@ -97,7 +97,7 @@ ph:[
 ['ph13','[For a while], please. I’ll check with my manager.',['one moment','just a moment','just a minute','one minute','a moment','wait a moment','hold on'],'“For a while” means “for some time” elsewhere.'],
 ['ph14','Members can [avail of] a discount.',['take advantage of','use','get','receive','make use of'],'Formal English needs “avail oneself of”. A simpler verb is better.'],
 ['ph15','The children were [taken cared of] by their aunt.',['taken care of','looked after','cared for'],'Take, took, taken care of.'],
-['ph16','He was my [batchmate] at university.',['classmate','a classmate','fellow student'],'Batchmate isn’t widely understood outside Asia.'],
+['ph16','He was my [batchmate] at university.',['classmate','fellow student'],'Batchmate isn’t widely understood outside Asia.'],
 ['ph17','I made a [reviewer] for the exam.',['study guide','revision guide','revision notes','study notes'],'Elsewhere, a reviewer is a person who writes reviews.'],
 ['ph18','[It was traffic] on the way here.',['there was a lot of traffic','the traffic was heavy','there was heavy traffic','the traffic was bad','there was traffic'],'Traffic is a noun, not an adjective.'],
 ['ph19','Excuse me, where is the [comfort room]?',['toilet','bathroom','restroom','washroom'],'Say toilet (UK) or restroom (US). An examiner may not know “CR”.'],

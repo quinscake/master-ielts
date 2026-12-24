@@ -44,7 +44,7 @@ function runClock(up){
 function showClock(){const c=$('rc');if(!X||c.hidden)return;const l=X.end?X.end-Date.now():X.used||0;c.textContent=c.dataset.h?'Show time':clock(l);c.classList.toggle('low',!!X.end&&l<300000&&!c.dataset.h)}
 
 /* ---------- Reading and Listening ---------- */
-const partOf=id=>PARTS[id];
+const partOf=id=>PARTS[id],NOSND='The recording couldn’t load. Check your connection and try again.';
 function startTest(o){
   const ps=o.ids.map(partOf),k=ps[0].k,mins=o.timed&&k==='R'?Math.round(ps.length===3?60:20):0;
   X={kind:'q',id:uid(),k,ids:o.ids,tid:o.tid||'',timed:!!o.timed,at:Date.now(),end:mins?Date.now()+mins*60000:0,used:0,a:{},fl:{},hl:{},p:0,phase:'do',mock:o.mock||null,heard:0,pos:0};
@@ -189,7 +189,7 @@ function playPart(i,from){
   au.onloadedmetadata=()=>{if(from)au.currentTime=from;au.onloadedmetadata=null};
   au.ontimeupdate=()=>{const b=$('apg');if(b)b.style.width=au.currentTime/A.dur*100+'%';if(X&&Math.abs(au.currentTime-save)>5){save=X.pos=au.currentTime;saveLive()}};
   au.onended=()=>{if(!X)return;X.pos=0;if(i<X.ids.length-1)playPart(i+1);else{X.over=true;if(X.timed){X.end=Date.now()+(X.ids.length>1?120000:30000);runClock(()=>finishTest(true))}drawAudio();saveLive()}};
-  drawAudio();au.play().catch(()=>{X.started=false;X.pos=from||0;drawAudio();toast('Tap Start to play the recording.')});
+  drawAudio();au.play().catch(e=>{X.started=false;X.pos=from||0;drawAudio();toast(e.name==='NotAllowedError'?'Tap Start to play the recording.':NOSND)});
 }
 $('rsub').addEventListener('click',e=>{
   const b=e.target.closest('[data-au]');if(!b||!X)return;const k=b.dataset.au;
@@ -229,7 +229,7 @@ async function openResult(id){
 
 /* ---------- Writing ---------- */
 const taskOf=w=>w==='t1'?T1[X.t1]:T2[X.t2];
-const CN={task:'Answering the task',cohesion:'Organization',words:'Vocabulary',grammar:'Grammar',fluency:'Fluency and coherence'};
+const CN={task:'Answering the task',cohesion:'Organization',words:'Vocabulary',grammar:'Grammar',fluency:'Coherence'};
 function startWrite(o){
   X={kind:'w',k:'W',id:uid(),t1:o.t1||'',t2:o.t2||'',cur:o.t1?'t1':'t2',txt:{t1:'',t2:''},timed:!!o.timed,at:Date.now(),used:0,phase:'do',marks:{},mock:o.mock||null};
   const m=o.t1&&o.t2?60:o.t1?20:40;X.end=o.timed?Date.now()+m*60000:0;renderWrite();saveLive();
@@ -284,19 +284,19 @@ function handWire(text,set,draw){if(!$('hcp'))return;$('hcp').onclick=()=>copy(t
 function markHTML(m,txt){
   const spots=[];m.fixes.forEach((f,i)=>{const j=txt.indexOf(f.quote);if(j>=0&&!spots.some(s=>j<s[1]&&j+f.quote.length>s[0]))spots.push([j,j+f.quote.length,i])});spots.sort((a,b)=>a[0]-b[0]);
   let o='',c=0;for(const [a,b,i] of spots){o+=esc(txt.slice(c,a))+'<mark data-fx="'+i+'" tabindex="0">'+esc(txt.slice(a,b))+'</mark>';c=b}o+=esc(txt.slice(c));
-  return '<div class="crit">'+m.c.map(c=>'<div><span class="bd">'+c.band+'</span><b style="font:600 17px var(--disp)">'+CN[c.k]+'</b><p>'+esc(c.why)+(c.next&&c.band<9?' <b>For a '+(c.band+1)+':</b> '+esc(c.next):'')+'</p></div>').join('')+'</div>'
-   +(m.first?'<h3>Change this first</h3><p>'+esc(m.first)+'</p>':'')+(m.good.length?'<h3>What worked</h3><ul>'+m.good.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'')
+  return (m.first?'<h3 style="margin-top:0">Change this first</h3><p>'+esc(m.first)+'</p>':'')+'<div class="crit">'+m.c.map(c=>'<div><span class="bd">'+c.band+'</span><b style="font:600 17px var(--disp)">'+CN[c.k]+'</b><p>'+esc(c.why)+(c.next&&c.band<9?' <b>For a '+(c.band+1)+':</b> '+esc(c.next):'')+'</p></div>').join('')+'</div>'
+   +(m.good.length?'<h3>What worked</h3><ul>'+m.good.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'')
    +(m.facts&&m.facts.length?'<h3>Doesn’t match the figure</h3><ul>'+m.facts.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>':'')
    +'<h3>Your answer</h3>'+(spots.length?'<p class="sm soft">Tap a highlight to see the fix.</p>':'')+'<div class="essay">'+o+'</div>'
    +(m.fixes.length?'<h3>Fixes</h3><ul class="fixl">'+m.fixes.map((f,i)=>'<li id="fx'+i+'"><s>'+esc(f.quote)+'</s> → <ins>'+esc(f.better)+'</ins>'+(f.why?'<br><span class="soft">'+esc(f.why)+'</span>':'')+'</li>').join('')+'</ul>':'')
    +(m.rewrite?'<h3>The weakest part, rewritten</h3><div class="essay">'+esc(m.rewrite)+'</div>':'');
 }
 const modelHTML=t=>t.model?'<details class="nt"><summary><span><b>Model answer</b><small>'+words(t.model.join(' '))+' words, written for this app</small></span></summary><div class="nb">'+t.model.map(p=>'<p>'+esc(p)+'</p>').join('')+'<h3>Why it works</h3><ul>'+t.notes.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div></details>':'';
-const CAV='An estimate from Claude, not an official band. A trained examiner could differ by half a band or more, so watch the trend and the reasons.';
+const CAV='An estimate from Claude, not an official band. An examiner could land outside this range, so trust the reasons more than the number.';
 function drawWReview(){
   wseg();const w=X.cur,m=X.marks[w],r=X.rec,todo=['t1','t2'].some(k=>X[k]&&words(X.txt[k])&&!X.marks[k]);
   $('rb').innerHTML='<div class="split" style="--sp:'+P.split+'%"><div class="pw"><div class="pane" id="pA">'+taskHTML(w)+'<div class="psg">'+modelHTML(taskOf(w))+'</div></div></div><button class="grip" id="grip" type="button" aria-label="Resize. Use the arrow keys"></button><div class="pane" id="pB"><div class="qg">'
-   +(r.band!=null?'<div class="res"><span class="big">'+fmtB(r.band)+'</span><b style="font:600 20px var(--disp)">Writing, estimated'+(X.t1&&X.t2&&r.t1!=null&&r.t2!=null?' (Task 2 counts double)':'')+'</b><span class="sm soft">'+CAV+'</span></div>':'')
+   +(r.band!=null?'<div class="res"><span class="big">'+est('W',r.band)+'</span><b style="font:600 20px var(--disp)">Writing, estimated'+(X.t1&&X.t2&&r.t1!=null&&r.t2!=null?' (Task 2 counts double)':'')+'</b><span class="sm soft">'+CAV+(X.t1&&X.t2&&!(words(X.txt.t1)&&words(X.txt.t2))?' One task was left blank. In the real test that pulls the band down a lot.':'')+'</span></div>':'')
    +'<div id="mst">'+(SAMPLE?(todo?'<button class="btn pri" id="mgo" type="button">Mark it with Claude</button>':''):!m&&words(X.txt[w])?handHTML(r[w]):'')+'</div>'
    +(m?markHTML(m,X.txt[w]):'<h3>Your answer</h3><p class="sm soft">'+words(X.txt[w])+' words</p><div class="essay">'+esc(X.txt[w]||'(nothing written)')+'</div>')
    +'<div class="acts"><button class="btn" id="wag" type="button">Write it again</button><button class="btn" id="wcp" type="button">Copy my answer</button></div></div></div></div>';
@@ -321,7 +321,7 @@ function renderSpeak(){
   const s=X.steps[X.i],card=s.card&&window.SPK2.find(t=>t.id===s.card);clearInterval(tick);spOn=false;spT=0;
   $('rd').hidden=false;$('rd').textContent=X.i<X.steps.length-1?'Next':'Finish';onDone=nextSpeak;
   $('rsub').innerHTML='<div class="au"><b style="font-family:var(--disp)">'+s.part+'</b><span class="soft" style="flex:1">'+esc(s.sub||'')+'</span><span class="sm soft">'+(X.i+1)+' of '+X.steps.length+'</span></div>';
-  const talk='<div style="display:grid;gap:10px"><div class="au"><span class="ck" id="sst" style="display:inline-grid;align-items:center">0:00</span>'+(DICT?'<button class="btn pri" id="smic" type="button">'+mic+'<span>Speak</span></button>':'')+'<span class="sm soft" style="flex:1 1 200px">'+(DICT?'Speak and your words appear below.':'Answer out loud. To have it marked, put your words in the box. On a phone, use the microphone key on the keyboard.')+'</span></div><label class="sr" for="sans">Your answer</label><textarea id="sans" rows="'+(card?9:6)+'" placeholder="'+(DICT?'Your words will appear here':'Dictate or type your answer')+'">'+esc(s.a)+'</textarea><span id="spp" class="soft"></span></div>';
+  const talk='<div style="display:grid;gap:10px"><div class="au"><span class="ck" id="sst" style="display:inline-grid;align-items:center">0:00</span>'+(DICT?'<button class="btn pri" id="smic" type="button">'+mic+'<span>Speak</span></button>':'')+'<span class="sm soft" style="flex:1 1 200px">'+(DICT?'Speak and your words appear below.':'Answer out loud. To have it marked, put your words in the box. On a phone, use the keyboard’s microphone key. On Windows, press the Windows key and H.')+'</span></div><label class="sr" for="sans">Your answer</label><textarea id="sans" rows="'+(card?9:6)+'" placeholder="'+(DICT?'Your words will appear here':'Dictate or type your answer')+'">'+esc(s.a)+'</textarea><span id="spp" class="soft"></span></div>';
   let h='';
   if(card){const C='<div class="cue"><h3>'+esc(card.t)+'</h3>You should say:<ul>'+card.b.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>'+esc(card.e)+'</div>';
     h=s.ph==='prep'?C+'<div class="au"><span class="timer" id="spc">1:00</span><span class="soft" style="flex:1 1 180px">One minute to prepare. Note four words, not sentences.</span></div><label class="sr" for="sno">Notes</label><textarea id="sno" rows="4" placeholder="Notes">'+esc(s.note)+'</textarea><button class="btn pri" id="sgo" type="button">Start talking</button>'
@@ -353,7 +353,7 @@ async function nextSpeak(){
 function drawSReview(){
   const n=words(X.steps.map(s=>s.a).join(' ')),m=X.mark,r=X.rec;$('rsub').innerHTML='';$('rd').hidden=true;$('rc').hidden=true;
   const all=X.steps.filter(s=>s.a).map(s=>s.a).join('\n\n');
-  $('rb').innerHTML='<div class="pane" id="pB"><div class="qg">'+(r.band!=null?'<div class="res"><span class="big">'+fmtB(r.band)+'</span><b style="font:600 20px var(--disp)">Speaking, estimated without pronunciation</b><span class="sm soft">'+CAV+' Claude read your words and couldn’t hear you, so pauses and pronunciation aren’t counted.</span></div>':'<h2 style="margin-bottom:8px">Done</h2>')
+  $('rb').innerHTML='<div class="pane" id="pB"><div class="qg">'+(r.band!=null?'<div class="res"><span class="big">'+est('S',r.band)+'</span><b style="font:600 20px var(--disp)">Speaking, estimated without pronunciation</b><span class="sm soft">'+CAV+' Claude read your words and couldn’t hear you, so pauses and pronunciation aren’t counted.</span></div>':'<h2 style="margin-bottom:8px">Done</h2>')
    +'<div id="mst">'+(m?'':n<60?'<p>There isn’t enough text to mark ('+n+' words). Next time, dictate your answers into the box, and Claude can mark them.</p>':SAMPLE?'<button class="btn pri" id="mgo" type="button">Mark it with Claude</button>':handHTML(r.band))+'</div>'
    +(m?markHTML(m,all):'')+'<h3>Judge these yourself</h3><ul class="chk"><li>I kept talking without long gaps</li><li>I didn’t fall back on “ano”, “um” or “like”</li><li>My voice went up and down, and I stressed the important words</li><li>Someone from another country would have understood every word</li></ul>'
    +'<h3>Question by question</h3>'+X.steps.map(s=>'<div class="lkc"><b>'+s.part+': '+esc(s.card?window.SPK2.find(t=>t.id===s.card).t:s.q)+'</b><span>'+esc(s.a||'(no text)')+'</span><em>'+(s.sec?s.sec+' seconds. ':'')+(s.part==='Part 1'?'Aim for 15 to 30.':s.part==='Part 2'?'Aim for 90 to 120.':'Aim for 30 to 60.')+'</em></div>').join('')
@@ -375,7 +375,7 @@ function mockNext(){
   if(m.i<3){const n=['','Reading','Writing'][m.i];openRun(m.i===1?'R':'W','Full mock');$('rb').innerHTML='<div class="pane"><div class="solo dr"><h2 style="font-size:34px">'+n+' is next</h2><p>60 minutes. In the real test there is no break here. Results come at the end.</p><button class="btn pri" id="mn" type="button">Start '+n+'</button></div></div>';X={kind:'m',phase:'review',mock:m};$('mn').onclick=()=>mockStep(m);return}
   X=null;$('run').hidden=true;$('app').inert=false;render();
   const rs=m.ids.map(id=>D.res.find(r=>r.id===id)).filter(Boolean);
-  dlg('Full mock finished','<div class="rows">'+rs.map(r=>'<button class="row" type="button" data-res="'+r.id+'"><span class="g"><b>'+SK[r.k]+'</b><small>'+(r.k==='W'?'Open it to have it marked':r.ok+' of '+r.n)+'</small></span><span class="e">'+fmtB(r.band)+'</span></button>').join('')+'</div><p class="soft">Add a Speaking test today or tomorrow to complete the picture.</p>');
+  dlg('Full mock finished','<div class="rows">'+rs.map(r=>'<button class="row" type="button" data-res="'+r.id+'"><span class="g"><b>'+SK[r.k]+'</b><small>'+(r.k==='W'?r.w1+r.w2?'Open it to have it marked':'Nothing written':r.ok+' of '+r.n)+'</small></span><span class="e">'+est(r.k,r.band)+'</span></button>').join('')+'</div><p class="soft">Add a Speaking test today or tomorrow to complete the picture.</p>');
 }
 function pickTasks(){const c=id=>D.res.filter(r=>r.k==='W'&&String(r.t).split('+').includes(id)).length,p=l=>l.slice().sort((a,b)=>c(a.id)-c(b.id))[0].id;return [p(window.TASK1),p(window.TASK2)]}
 
@@ -393,7 +393,7 @@ function drawCard(){
   $('rb').innerHTML='<div class="pane"><div class="dr"><div class="meter"><i style="width:'+X.i/X.ids.length*100+'%"></i></div><div class="cd" id="cd">'+q+'</div>'+a+'<div id="cx" style="width:100%"></div></div></div>';
   $('rsub').innerHTML='';$('rn').innerHTML='';$('rt').textContent=X.label+' · '+(X.i+1)+' of '+X.ids.length;
   if($('cf')){$('cf').onsubmit=e=>{e.preventDefault();typed(c)};$('ca').focus({preventScroll:true})}
-  if($('cs')){const pl=()=>{au.src='audio/c/'+c.id+'.mp3';au.volume=P.vol;au.playbackRate=1;au.play().catch(()=>{});if($('ca'))$('ca').focus({preventScroll:true})};$('cs').onclick=pl;$('cs').onpointerdown=e=>e.preventDefault();pl()}
+  if($('cs')){const pl=()=>{au.src='audio/c/'+c.id+'.mp3';au.volume=P.vol;au.playbackRate=1;au.play().catch(e=>{if(!/NotAllowed|Abort/.test(e.name))toast(NOSND)});if($('ca'))$('ca').focus({preventScroll:true})};$('cs').onclick=pl;$('cs').onpointerdown=e=>e.preventDefault();pl()}
 }
 $('rb').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&X&&X.kind==='c'&&X.ph==='ask')picked(CARD[X.ids[X.i]],b)});
 document.addEventListener('keydown',e=>{if(!X||X.kind!=='c'||$('dlg').open)return;if(X.ph==='ask'&&/^[1-4]$/.test(e.key)&&!$('cf')){const b=$$('#rb [data-a]')[+e.key-1];if(b)b.click()}else if(X.ph!=='ask'&&e.key==='Enter'&&!$('cf')&&$('cn')&&document.activeElement!==$('cn')){e.preventDefault();$('cn').click()}});

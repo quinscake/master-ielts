@@ -48,7 +48,7 @@ window.LISTENING=[
   'Day | [[1]]','Class starts at | [[2]] pm','Length of course | [[3]] weeks','Cost | £140, not including the [[4]]','Student must bring | an old [[5]]',
   '# Student details',
   'Name | Mark [[6]]','Mobile | 07700 [[7]]','Address | 52 [[8]] Lane','Health | has a problem with his [[9]]','Where to park | at the [[10]]']}],
- key:{1:['Thursday','Thursdays'],2:['6.45','6:45','645','18.45','18:45','quarter to seven'],3:['8','eight'],4:['clay'],5:['towel'],6:['Haverley'],7:['900418'],8:['Quarry'],9:['wrist'],10:['library']},
+ key:{1:['Thursday','Thursdays'],2:['6.45','6:45','645','18.45','18:45','6.45 pm','6:45 pm','quarter to seven'],3:['8','eight'],4:['clay'],5:['towel'],6:['Haverley'],7:['900418'],8:['Quarry'],9:['wrist'],10:['library']},
  why:{1:'Tuesday is the old day. The class moves to Thursday from January.',2:'6.30 is when the doors open. The class itself starts at a quarter to seven.',3:'Ten weeks was tried and dropped.',4:'Teaching and firing are included. Clay is bought separately.',5:'Tools and aprons are provided. Only the towel is not.',6:'He spells it out: H-A-V-E-R-L-E-Y.',7:'Priya reads it back wrongly as 481 and Mark corrects her.',8:'Double R. A spelled name must be exact.',9:'His back is fine. The wrist is what he broke.',10:'The workshop car park is mentioned first but is full by six.'}
 },
 {id:'l1p2',n:2,q:[11,20],title:'Welcome talk for new volunteers',kind:'Talk: multiple choice and map',
@@ -135,7 +135,7 @@ window.LISTENING=[
  groups:[
   {type:'multi',q:[21,22],head:'Choose TWO letters, A to E.',pick:2,text:'Which TWO things surprised both students about the repair café?',o:['the number of young people there','the background of the volunteers','how busy it was','the fact that visitors did the work themselves','the low cost of the repairs']},
   {type:'mc',q:[23,26],head:'Choose the correct letter, A, B or C.',items:[
-   {n:23,q:'According to Tom, items usually cannot be repaired because',o:['the parts are too expensive.','the volunteers lack the skills.','they are impossible to open safely.']},
+   {n:23,q:'According to Tom, items usually cannot be repaired because',o:['the parts are too expensive.','the volunteers lack the skills.','they cannot be opened without damage.']},
    {n:24,q:'What does Ella criticise about the article?',o:['It is out of date.','It is based on too few people.','It is difficult to follow.']},
    {n:25,q:'How will the students collect their own data?',o:['by talking to people at the café','by putting a survey online','by watching people in a shop']},
    {n:26,q:'What is Tom worried about?',o:['meeting the deadline','staying within the word limit','finding enough information']}]},
@@ -168,7 +168,7 @@ window.LISTENING=[
   '# Roman concrete',
   '- a mixture of lime, water and volcanic [[31]]',
   '- useful for harbours because it hardened in [[32]]',
-  '- Pantheon dome: [[33]] was used at the top to reduce the weight',
+  '- Pantheon dome: the rock used at the very top is so light that it [[33]]',
   '# Rediscovery',
   '- 1750s: John Smeaton needed a suitable lime in order to build a [[34]]',
   '- 1824: Joseph Aspdin named his cement after a type of [[35]]',
@@ -179,8 +179,8 @@ window.LISTENING=[
   '- water enters through [[38]] and makes the steel rust',
   '- Delft: adding [[39]] that produce limestone',
   '- these can survive for decades without food or [[40]]']}],
- key:{31:['ash'],32:['seawater','sea-water'],33:['pumice'],34:['lighthouse'],35:['stone'],36:['gardener'],37:['expand'],38:['cracks'],39:['bacteria'],40:['oxygen']},
- why:{31:'"Ash from volcanoes" becomes "volcanic ash" in the notes.',32:'Written as one word, so it fits the limit.',33:'Heavy stone at the bottom, pumice at the very top. Check the spelling.',34:'The job was a lighthouse on a rock in the sea. One word, not "light house".',35:'Named after Portland stone, the building stone it was said to look like.',36:'"Wasn\'t an engineer at all" points straight at the answer.',37:'"Grow" is said first. The word that fits "at almost exactly the same rate" is "expand".',38:'Plural: the notes need "cracks", because the lecturer says "tiny cracks appear".',39:'"Bacteria" is already plural, which matches "that produce".',40:'"No food and no oxygen": food is already in the notes.'}
+ key:{31:['ash'],32:['seawater','sea-water'],33:['floats'],34:['lighthouse'],35:['stone'],36:['gardener'],37:['expand'],38:['cracks'],39:['bacteria'],40:['oxygen']},
+ why:{31:'"Ash from volcanoes" becomes "volcanic ash" in the notes.',32:'Written as one word, so it fits the limit.',33:'Pumice is so full of air that it floats. The notes swap "full of air" for "light".',34:'The job was a lighthouse on a rock in the sea. One word, not "light house".',35:'Named after Portland stone, the building stone it was said to look like.',36:'"Wasn\'t an engineer at all" points straight at the answer.',37:'"Grow" is said first. The word that fits "at almost exactly the same rate" is "expand".',38:'Plural: the notes need "cracks", because the lecturer says "tiny cracks appear".',39:'"Bacteria" is already plural, which matches "that produce".',40:'"No food and no oxygen": food is already in the notes.'}
 }]},
 
 {id:'L2',title:'Listening test 2',parts:[
@@ -230,7 +230,7 @@ window.LISTENING=[
   'Date | Monday [[5]] November','Train | the [[6]] am from London to Norwich','Coach | [[7]]','Position | behind the [[8]]',
   '# Contact and payment',
   'Postcode | [[9]]','Fee to collect the item | £[[10]]']}],
- key:{1:['suitcase','case'],2:['leather'],3:['Brannigan'],4:['camera'],5:['23','23rd','twenty-third','twenty third'],6:['10.20','10:20','1020','ten twenty'],7:['F'],8:['seat'],9:['NR3 4HD','NR34HD'],10:['7.50','7:50','750','seven pounds fifty']},
+ key:{1:['suitcase','case'],2:['leather'],3:['Brannigan'],4:['camera'],5:['23','23rd','twenty-third','twenty third'],6:['10.20','10:20','1020','10.20 am','10:20 am','ten twenty'],7:['F'],8:['seat'],9:['NR3 4HD','NR34HD'],10:['7.50','7:50','750','seven pounds fifty']},
  why:{1:'He suggests "a bag". She corrects him.',2:'The plastic handle broke and was replaced with leather.',3:'Double N in the middle, one N at the end. The label carries her mother\'s name.',4:'The book was the present. The camera is what she wants back.',5:'She says the 22nd first, then corrects herself.',6:'The ten o\'clock is the one she missed. 12.30 is the arrival.',7:'Coach F.',8:'The luggage rack was full.',9:'NR3 4HD. Write letters and numbers in the order you hear them.',10:'£5 is for small items. Cases cost £7.50.'}
 },
 {id:'l2p2',n:2,q:[11,20],title:'The Old Mill Museum reopens',kind:'Radio talk: matching and choices',

@@ -13,18 +13,18 @@ window.STAGES=[
  do:['Reading test 1 and Listening test 1, timed, in one sitting each.','One Writing test (both tasks, 60 minutes), then have it marked.','One Speaking test, answered out loud.','Use a laptop for Reading and Writing if you can.'],
  go:[['test:R1','Reading test 1'],['test:L1','Listening test 1'],['write','Writing test'],['speak','Speaking test']],
  exit:['All four pencils on Home have a band','You know which question types cost you the most']},
-{name:'Fix what costs marks',short:'Short daily work on your weakest points',
- do:['Do the cards that match your mistakes: Not Given logic, spelling, numbers, Philippine English.','Write one Task 1 and two Task 2 answers a week. Rewrite the weakest paragraph after each marking.','Ask for new Reading and Listening sets on the question types you miss.'],
- go:[['cards:weak','Cards you missed'],['skill:W','Writing tasks'],['skill:R','New reading set']],
- exit:['33 or more out of 40 in Reading and in Listening','Two Writing answers in a row at 7 or above','No card deck with more than a few misses']},
-{name:'Full mocks',short:'The real length, the real order, no pauses',
- do:['Listening, Reading and Writing back to back with no break. The real test takes 2 hours 32 minutes. The mock here is about 10 minutes shorter.','Use test 2 here, and the full-length official demos.','Add a Speaking test on another day, on a video call if you can.'],
- go:[['mock','Start a full mock'],['notes:n-links','Official practice']],
- exit:['Two full mocks at your target, with no section under your minimum']},
-{name:'Test week',short:'Stay sharp, sort the paperwork',
- do:['One section a day, nothing new.','Reread your last two marked essays and the band 7 and 8 notes.','Check your ID, the address, the arrival time and whether Speaking is on another day.'],
+{name:'Fix what costs marks',short:'One Writing answer a week, plus your own mistakes',
+ do:['Write one Task 2 answer a week. In a lighter week, add a Task 1.','After each marking, first ask: did I answer every part of the question? Then rewrite the weakest paragraph.','Once a week, go over the cards you missed.','In Reading and Listening, check each wrong answer against the line that proves it. When a section reaches about 33 out of 40, stop drilling it.'],
+ go:[['skill:W','Writing tasks'],['cards:weak','Cards you missed'],['skill:R','Reading']],
+ exit:['Reading and Listening at about 33 out of 40, Writing at about 7','Or three weeks left before the test. Move on then, whatever the scores say']},
+{name:'One full mock',short:'The real length and order, once',
+ do:['Listening, Reading and Writing back to back with no break. The real test takes 2 hours 32 minutes. The mock here is about 10 minutes shorter.','Add a Speaking test on another day, on a video call if you can.','A second mock is optional. Take it only if timing or one section went wrong.'],
+ go:[['mock','Start the full mock'],['notes:n-links','Official practice']],
+ exit:['You finished one, and you know how you want to split your time']},
+{name:'Test week',short:'Rest, and sort the paperwork',
+ do:['Two or three short warm-ups. Nothing new.','Reread your last marked essay.','Check your ID, the address, the arrival time and whether Speaking is on another day.','Leave the day before free.'],
  go:[['notes:n-day','Test day notes'],['cards:all','A quick mixed run']],
- exit:['Everything is packed the night before','You have slept']}
+ exit:['Your bag is packed the night before, and you have slept']}
 ];
 
 const T=(h,rows)=>'<div class="scroll"><table class="gt"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>i?'<td>'+x+'</td>':'<th scope="row">'+x+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>';
@@ -33,11 +33,11 @@ const bar=(k,n,m,t)=>'<div class="tl s-'+k+'"><b>'+n+'</b><span class="tb2"><i s
 window.NOTES=[
 {id:'n-minute',title:'The whole test in one minute',tag:'Start here',html:
  '<div class="tline">'+bar('L','Listening',32,'30 min + 2 to check')+bar('R','Reading',60,'60 min')+bar('W','Writing',60,'60 min')+bar('S','Speaking',14,'about 11 to 14 min')+'</div>'
- +'<ul><li><b>It’s on a computer.</b> You type everything, essays included. Paper IELTS has been phased out.</li>'
+ +'<ul><li><b>It’s on a computer.</b> You type everything, essays included. Paper IELTS is being phased out, so book the computer test.</li>'
  +'<li><b>Listening, Reading and Writing run back to back with no break,</b> and not always in that order.</li>'
  +'<li><b>Speaking is a live conversation with an examiner,</b> usually in person, sometimes by video call. It can be up to a week before or after the rest.</li>'
  +'<li><b>You get a band from 0 to 9 for each section</b> and an overall band, which is the average.</li>'
- +'<li><b>Being fluent isn’t the same as scoring 7.</b> Listening and Reading want exact answers. Half of every Writing mark is for answering the task and organizing it.</li></ul>'},
+ +'<li><b>Being fluent isn’t the same as scoring 7.</b> Writing is the lowest section even for people who grew up speaking English, who average about 6.5. Half of its mark is for answering the task and organizing it.</li></ul>'},
 
 {id:'n-listen',title:'Listening',tag:'30 min · 40 questions',sk:'L',html:
  T(['Part','You hear'],[['1','Two people, everyday: a booking, a lost item'],['2','One person, everyday: a tour, a local talk'],['3','Students or a tutor discussing coursework'],['4','A university lecture, no pause in the middle']])
@@ -124,7 +124,7 @@ window.NOTES=[
  +'<li>On screen: a countdown, a word counter in Writing, and the passage beside the questions in Reading.</li>'
  +'<li>Results usually come in 1 to 5 days. Scores are normally accepted for two years.</li></ul>'
  +'<h3>Check these on the booking page</h3><ul class="chk">'
- +'<li>Which ID is accepted. Assume it must be the same document you registered with.</li><li>The current fee. IDP Philippines has a page announcing an increase.</li><li>Arrival time and what you may bring.</li><li>Whether your Speaking test is on another day.</li><li>One Skill Retake: how soon, which skills, and whether your schools accept it. It lets you redo a single section.</li></ul>'
+ +'<li><b>When to book.</b> About a month ahead. IDP Philippines closes bookings three weeks before the test and gives you 48 hours to pay.</li><li><b>The fee.</b> British Council Philippines lists PHP 14,480 from January 1, 2027. IDP may differ.</li><li><b>Your ID.</b> Bring the same one you booked with, or you can lose the test and the fee. IDP Philippines takes a passport, the National ID card (not the paper or phone version), PRC, SSS, GSIS or UMID.</li><li><b>Speaking.</b> It may be on another day.</li><li><b>One Skill Retake.</b> You can redo one section within 60 days, but some schools don’t accept it. Ask first.</li></ul>'
  +'<p>'+a('https://www.britishcouncil.ph/exam/ielts/book-test','British Council Philippines')+' · '+a('https://ielts.idp.com/philippines/about/article-ielts-test-registration-procedure','IDP Philippines')+' · '+a('https://www.britishcouncil.org.tw/en/exam/ielts/test-day','British Council Taiwan')+' · '+a('https://ielts.org/take-a-test/preparation-resources/on-test-day','IELTS.org')+'</p>'}
 ];
 
@@ -132,7 +132,7 @@ window.LINKS=[
  ['Official',[
   ['IELTS.org samples by question type','18 Listening and Reading samples on the real kind of screen, with answer keys, plus full-length demos.','No clock in the demos, so set a timer. The full demos list no answer key.','https://www.ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test','Free'],
   ['IELTS Trial Test','Listening, Reading and Writing against the clock, marked by an official examiner. The best free check on your Writing.','Only at some centers, and feedback takes 13 days.','https://ielts.org/take-a-test/preparation-resources/ielts-trial-test','Free'],
-  ['Scored Writing answers','Real candidates’ essays with bands and examiner comments. See why a band is given.','Only a few samples.','https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf','Free'],
+  ['Scored Writing answers','Real candidates’ answers with bands and examiner comments. See why a band is given.','Four samples, from band 4 to 7.5.','https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf','Free'],
   ['British Council practice tests','All four skills, with practical timing advice.','The online Writing samples are the same as on IELTS.org.','https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic','Free'],
   ['IELTS Ready','More than 40 full mock tests and a study plan, by the British Council’s count.','Opens once you book a test with them.','https://takeielts.britishcouncil.org/prepare/ielts-ready','With booking'],
   ['Cambridge IELTS 21 Academic','The official practice-test book series. The closest thing to the real test, with answers.','Paid. Number 21 is the newest I found.','https://www.cambridge.org/us/cambridgeenglish/catalog/cambridge-english-exams-ielts/ielts-21-practice-tests/ielts-21-practice-tests-academic-students-book-answers-digital-pack','Paid'],
@@ -151,7 +151,11 @@ window.SOURCES=[
  ['Marks, bands, rounding, criteria',"https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",'IELTS.org'],
  ['Margin of error',"https://ielts.org/researchers/our-research/test-statistics",'IELTS.org'],
  ['Writing rules (copied and memorized text)',"https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",'IELTS.org, May 2023'],
+ ['Fee and results in the Philippines',"https://www.britishcouncil.ph/exam/ielts/dates-fees-locations",'British Council Philippines'],
+ ['ID and booking in the Philippines',"https://ielts.idp.com/philippines/about/article-ielts-test-registration-procedure",'IDP Philippines'],
+ ['One Skill Retake',"https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-for-teachers/ielts-teachers-guide.pdf",'IELTS.org Teacher’s Guide'],
+ ['Average bands by first language, 2024–2025',"https://www.ieltsmentor.ai/guides/ielts-test-taker-statistics-2024-2025/",'IELTS Mentor, a copy of the official table'],
  ['20 and 40 minutes, planning, proofreading',"https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/writing",'British Council']
 ];
-window.SRCFOOT='Checked on December 22, 2026. Standard knowledge I didn’t confirm on an official page this time: recordings play once, ten questions per Listening part, spelling and word-limit rules, the full list of question types, and the detail in the band 7 and 8 table. I also couldn’t open the official statistics on how Filipino or first-language English test takers score, so this app doesn’t claim any. Master IELTS is an independent practice app. It isn’t made, approved or endorsed by the IELTS partners.';
+window.SRCFOOT='Checked on December 24, 2026. Standard knowledge I didn’t confirm on an official page: recordings play once, ten questions per Listening part, no pause in part 4, spelling and word-limit rules, no spellchecker, the full list of question types, and the detail in the band 7 and 8 table. The average Writing band for first-language English speakers comes from a copy of the official table, because I couldn’t open the original. Master IELTS is an independent practice app. It isn’t made, approved or endorsed by the IELTS partners.';
 })();

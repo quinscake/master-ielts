@@ -25,21 +25,23 @@ const toBand=(k,ok,n)=>{const r=Math.round(ok/n*40);return RAW[k].find(x=>r>=x[0
 const half=x=>Math.floor(x*2+.5+1e-9)/2;
 const overall=a=>half(a.reduce((x,y)=>x+y,0)/a.length);
 const fmtB=b=>b==null?'–':Number(b).toFixed(1);
+// Claude marks Writing and Speaking, and an AI mark is easily half a band off, so those show as a range.
+const AI=k=>k==='W'||k==='S',est=(k,b)=>b!=null&&AI(k)?fmtB(Math.max(1,b-.5))+'–'+fmtB(Math.min(9,b+.5)):fmtB(b);
 const norm=s=>String(s??'').normalize('NFC').toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,' ').trim().replace(/[.,;:!?]+$/,'').trim();
 const bare=s=>norm(s).replace(/^(a|an|the) /,'').replace(/(\d)[, ](?=\d{3}\b)/g,'$1').replace(/^[£$€]\s?/,'');
 function lev(a,b){const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
 // Marks one typed answer and says why it failed: blank, limit, plural, spell or wrong.
 function judge(ans,key,limit){
   const v=norm(ans);if(!v)return {ok:false,why:'blank'};
-  const ks=key.map(norm),n=v.split(' ').length,bv=bare(v),bk=key.map(bare);
-  const hit=ks.includes(v)||bk.includes(bv);
-  if(hit&&!(limit&&n>limit&&!ks.includes(v)))return {ok:true};
-  if(hit||(limit&&n>limit&&bk.some(k=>k&&(' '+bv+' ').includes(' '+k+' '))))return {ok:false,why:'limit'};
+  const ks=key.map(norm),n=v.split(' ').filter(w=>!/\d/.test(w)).length,bv=bare(v),bk=key.map(bare),tight=s=>s.replace(/ /g,''); // a number isn't a word
+  const same=ks.includes(v)||/\d/.test(bv)&&bk.some(k=>tight(k)===tight(bv)),hit=same||bk.includes(bv);
+  if(same||hit&&!(limit&&n>limit))return {ok:true};
+  if(hit||bk.some(k=>k&&(' '+bv+' ').includes(' '+k+' ')))return {ok:false,why:'limit'};
   if(bk.some(k=>k+'s'===bv||k===bv+'s'||k+'es'===bv||k===bv+'es'))return {ok:false,why:'plural'};
   if(bk.some(k=>k.length>3&&!/\d/.test(k)&&lev(k,bv)<=(k.length>7?2:1)))return {ok:false,why:'spell'};
   return {ok:false,why:'wrong'};
 }
-const WHY={blank:'Left blank',limit:'Over the word limit',plural:'Singular or plural',spell:'Spelling',wrong:'Wrong answer'};
+const WHY={blank:'Left blank',limit:'Extra words',plural:'Singular or plural',spell:'Spelling',wrong:'Wrong answer'};
 // Marks a whole part. a: {number: answer}
 function markPart(p,a){
   const out={};
@@ -57,7 +59,7 @@ function markPart(p,a){
 
 /* ---------- saved data ---------- */
 const LK='mielts:v1',PK='mielts:prefs',AK='mielts:a:';
-const DEFSET={at:0,date:'',goal:7,min:6.5,stretch:0,schools:[],stage:0,size:20,seen:0,wiped:0};
+const DEFSET={at:0,date:'',goal:7,min:6.5,schools:[],stage:0,size:20,seen:0,wiped:0};
 let D={set:{...DEFSET},res:[],runs:[],sets:[],cards:{}};
 let P={theme:'auto',sk:'L',deck:'mix',tsize:1,split:46,vol:1,rate:1,showq:false,inst:0};
 const DKEYS=window.DECKDEF.map(d=>'c-'+d.id),KEYS=['settings','history',...DKEYS];
@@ -103,7 +105,7 @@ const mem={};
 function putAtt(id,o){
   mem[id]=clone(o);
   try{localStorage.setItem(AK+id,JSON.stringify(o));
-    const all=Object.keys(localStorage).filter(k=>k.startsWith(AK));if(all.length>60)all.sort().slice(0,all.length-60).forEach(k=>localStorage.removeItem(k))}catch(e){}
+    const all=Object.keys(localStorage).filter(k=>k.startsWith(AK));const cap=window.claude?60:400;if(all.length>cap)all.sort().slice(0,all.length-cap).forEach(k=>localStorage.removeItem(k))}catch(e){}
   pendAtt.add(id);if(ready)flush();
 }
 async function getAtt(id){
